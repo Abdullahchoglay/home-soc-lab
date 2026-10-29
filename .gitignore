@@ -18,6 +18,8 @@ Screenshots/**/*.png
 *.pem
 raw-evidence/
 Screenshots/archive/
+Evidence/*-diagnostic.txt
+Tools/
 
 # OS/editor files
 Thumbs.db

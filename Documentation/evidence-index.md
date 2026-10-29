@@ -11,14 +11,15 @@ redacted and the events are verified manager-side.
 | `03-fim-overview.png` | Current FIM added/modified/deleted overview | Published |
 | `04-fim-filter-context.png` | FIM dashboard filters and current time window | Published |
 | `05-fim-rule-details.png` | Rules 554, 550, and 553 with event types | Published |
+| [AUTH-001-event-summary.txt](../Evidence/AUTH-001-event-summary.txt) | Sanitized Windows Event ID 4625 and Wazuh validation notes | Published |
 | `06-failed-logon-4625-clean.png` | Controlled Windows 4625 event | Local only; redact identifiers |
 | `07-powershell-4104-marked.png` | Controlled PowerShell 4104 marker | Local only; redact identifiers |
 
 ## Evidence boundaries
 
-FIM manager-side evidence is verified. The failed-logon and PowerShell images
-prove endpoint telemetry; manager-side verification remains pending until those
-events are confirmed in the Wazuh dashboard or manager alerts.
+FIM and failed-logon manager-side evidence is verified. The PowerShell image
+proves endpoint telemetry; manager-side verification remains pending until that
+event is confirmed in the Wazuh dashboard or manager alerts.
 
 ## Publication set
 
