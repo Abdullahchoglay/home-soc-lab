@@ -19,10 +19,14 @@ the nonexistent account `SOC-LAB-INVALID`.
 
 ## Analysis
 
-The event time and fake account match the authorized test. There was one
-controlled attempt, no real account was targeted, and no successful logon
-followed from the test. This is useful telemetry for detecting password attacks,
-but a single known lab event does not indicate compromise.
+The [manager log excerpt](../Evidence/AUTH-001-wazuh-alerts.csv) contains three
+failures for the same lab account on 29 October. The last event matches the
+documented test at 14:22:58 UTC. Wazuh recorded the alert under rule `60122`
+at 14:22:59 UTC. The [query results](../Screenshots/08-auth-001-wazuh-verification.png)
+show all three matches.
+
+The test targeted a nonexistent account. No successful logon followed from
+the test.
 
 ## Verdict
 

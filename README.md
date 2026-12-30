@@ -50,10 +50,9 @@ The activity was investigated and classified as a **benign true positive**.
 
 ### AUTH-001 — Failed interactive logon
 
-A single controlled Windows logon failure was generated using a nonexistent lab
-account. Windows recorded Event ID `4625`, logon type 2, with status
-`0xC000006D`. The event was regenerated on 2026-10-29 and verified end to end in
-Wazuh Discover.
+Windows recorded Event ID `4625` for an interactive logon attempt with the
+nonexistent account `SOC-LAB-INVALID`. The event shows logon type `2` and
+status `0xC000006D`. Wazuh rule `60122` matched the failure at level `5`.
 
 ### PS-001 — PowerShell script-block telemetry
 
@@ -99,11 +98,12 @@ successful authenticated API session.
 
 ### Failed-logon verification
 
-[Sanitized AUTH-001 event summary](Evidence/AUTH-001-event-summary.txt)
+![Datasette query showing three Wazuh rule 60122 alerts for Event ID 4625](Screenshots/08-auth-001-wazuh-verification.png)
 
-The `wazuh-alerts-*` index returned three Event ID 4625 hits for the monitored
-endpoint. The latest hit corresponds to the controlled test generated on
-2026-10-29.
+This Datasette query shows [three sanitized alerts](Evidence/AUTH-001-wazuh-alerts.csv)
+from the Wazuh manager log for 29 October 2026. The last row matches the
+[controlled test](investigations/AUTH-001-failed-logon.md) on `WIN-ENDPOINT-01`
+at 14:22:58 UTC.
 
 ### PowerShell custom-rule verification
 
